@@ -86,6 +86,41 @@ input {
         }
     }
 
+    // Android TV / Ugoos: large, D-pad-friendly controls and a full-viewport layout.
+    @media (hover: none), (pointer: coarse), (min-width: 1920px) {
+        html,
+        body,
+        #app,
+        #wrapper {
+            width: 100%;
+            min-width: 0;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        [role="button"],
+        a {
+            outline: none;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        [role="button"]:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #52fefe;
+            outline-offset: 4px;
+        }
+
+        #header,
+        main {
+            padding-left: clamp(24px, 3vw, 64px);
+            padding-right: clamp(24px, 3vw, 64px);
+        }
+    }
+
     .svelteui-Tab-label {
         font-size: 18px !important;
     }
