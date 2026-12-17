@@ -18,6 +18,10 @@ pub fn register(lua: &Lua, jarvis: &Table, sandbox: SandboxLevel) -> mlua::Resul
             Command::new("open")
                 .arg(&target)
                 .spawn()
+        } else if cfg!(target_os = "android") {
+            Command::new("am")
+                .args(["start", "--user", "0", "-a", "android.intent.action.VIEW", "-d", &target])
+                .spawn()
         } else {
             Command::new("xdg-open")
                 .arg(&target)
@@ -227,6 +231,8 @@ pub fn register(lua: &Lua, jarvis: &Table, sandbox: SandboxLevel) -> mlua::Resul
         "windows"
     } else if cfg!(target_os = "macos") {
         "macos"
+    } else if cfg!(target_os = "android") {
+        "android"
     } else if cfg!(target_os = "linux") {
         "linux"
     } else {

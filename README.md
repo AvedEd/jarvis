@@ -51,6 +51,23 @@ Or run dev with `cargo tauri dev`.
 <br><br>
 *Thought you might need some of the platform specific libraries for [PvRecorder](https://github.com/Picovoice/pvrecorder) and [Vosk](https://github.com/alphacep/vosk-api).*
 
+## Android TV (Ugoos X4Q EXTRA)
+
+The desktop build is not an Android APK. To build the Tauri Android client:
+
+1. Install Android Studio, Android SDK Platform/Build Tools and NDK r27.
+2. Set `ANDROID_HOME` and `NDK_HOME`, and install the Rust target:
+   `rustup target add aarch64-linux-android`
+3. Build the frontend and initialize the Android project:
+   `cd frontend && npm ci && npm run android:init`
+4. Run or build the APK:
+   `npm run android:dev`
+   `npm run android:build -- --target aarch64-linux-android`
+
+Grant the app `RECORD_AUDIO` permission once it is installed. Android TV also needs
+`android.software.leanback`, while a touchscreen remains optional. For voice input,
+use the Ugoos USB/Bluetooth microphone or enable Android's USB audio device.
+
 ## Author
 
 Abraham Tugalov
