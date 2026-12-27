@@ -28,6 +28,7 @@ jobs:
         run: |
           sdkmanager "ndk;27.0.12077973"
           echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
 
       - name: Install frontend deps
         run: |
@@ -38,6 +39,9 @@ jobs:
         run: |
           cd frontend
           npm run android:init
+
+      - name: Configure microphone permissions
+        run: python3 crates/jarvis-gui/scripts/prepare_android_manifest.py
 
       - name: Build APK
         run: |

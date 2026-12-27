@@ -58,15 +58,16 @@ The desktop build is not an Android APK. To build the Tauri Android client:
 1. Install Android Studio, Android SDK Platform/Build Tools and NDK r27.
 2. Set `ANDROID_HOME` and `NDK_HOME`, and install the Rust target:
    `rustup target add aarch64-linux-android`
-3. Build the frontend and initialize the Android project:
+3. Initialize the Android project and add microphone permissions:
    `cd frontend && npm ci && npm run android:init`
+   `cd .. && python3 crates/jarvis-gui/scripts/prepare_android_manifest.py`
 4. Run or build the APK:
    `npm run android:dev`
    `npm run android:build -- --target aarch64 --apk true`
 
-Grant the app `RECORD_AUDIO` permission once it is installed. Android TV also needs
-`android.software.leanback`, while a touchscreen remains optional. For voice input,
-use the Ugoos USB/Bluetooth microphone or enable Android's USB audio device.
+The Android project advertises Android TV support and declares microphone access.
+For voice input, use the Ugoos USB/Bluetooth microphone or enable Android's USB
+audio device; Android may ask you to grant microphone access on first use.
 
 ## Author
 
