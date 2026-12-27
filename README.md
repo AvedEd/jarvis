@@ -62,7 +62,7 @@ The desktop build is not an Android APK. To build the Tauri Android client:
    `cd frontend && npm ci && npm run android:init`
 4. Run or build the APK:
    `npm run android:dev`
-   `npm run android:build -- --target aarch64-linux-android`
+   `npm run android:build -- --target aarch64 --apk true`
 
 Grant the app `RECORD_AUDIO` permission once it is installed. Android TV also needs
 `android.software.leanback`, while a touchscreen remains optional. For voice input,
